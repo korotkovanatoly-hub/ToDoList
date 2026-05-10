@@ -102,6 +102,299 @@
   color: var(--adults) !important;
 }
 
+/* ======= КНОПКА «ПОДЕЛИТЬСЯ» И ТОСТ ======= */
+.share-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.share-row .place-detail__title,
+.share-row .journey-detail__title {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.share-btn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  margin-top: 4px;
+}
+
+.share-btn:hover {
+  background: rgba(196,160,96,0.15);
+  border-color: var(--border-gold);
+  color: var(--gold);
+  transform: scale(1.1);
+}
+
+.share-btn__icon {
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1;
+}
+
+/* Тост-уведомление */
+.share-toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-bright);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 10px 22px;
+  border-radius: 24px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 9999;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+
+.share-toast--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ======= ПОЛЕ ГОДА ПУТЕШЕСТВИЯ ======= */
+.year-field {
+  background: rgba(196,160,96,0.06);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.year-field__label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.year-field__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.year-field__input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 8px 12px;
+  width: 100%;
+  outline: none;
+  transition: var(--transition);
+  /* убрать стрелки у number input */
+  -moz-appearance: textfield;
+}
+.year-field__input::-webkit-inner-spin-button,
+.year-field__input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+.year-field__input:focus {
+  border-color: var(--border-gold);
+  background: rgba(196,160,96,0.08);
+}
+
+.year-field__input::placeholder { color: var(--text-dim); font-size: 16px; }
+
+.year-field__clear {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.year-field__clear:hover { border-color: rgba(255,80,80,0.4); color: #ff6060; }
+
+.journey-card__year {
+  font-size: 11px;
+  color: var(--gold);
+  margin-top: 5px;
+  letter-spacing: 0.04em;
+}
+
+.journey-card__done {
+  font-size: 10px;
+  color: var(--gold);
+  margin-top: 4px;
+  letter-spacing: .08em;
+}
+
+/* ======= ВХОДИТ В ПУТЕШЕСТВИЯ (блок в карточке места) ======= */
+.place-journeys-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.place-journey-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(196,160,96,0.05);
+  border: 1px solid rgba(196,160,96,0.15);
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: 6px;
+}
+
+.place-journey-link:hover {
+  background: rgba(196,160,96,0.12);
+  border-color: var(--border-gold);
+}
+
+.place-journey-link__icon {
+  font-size: 13px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.place-journey-link__name {
+  font-size: 12px;
+  color: var(--text-primary);
+  flex: 1;
+  line-height: 1.3;
+}
+
+.place-journey-link__arrow {
+  font-size: 12px;
+  color: var(--gold-dim);
+  transition: var(--transition);
+}
+
+.place-journey-link:hover .place-journey-link__arrow {
+  color: var(--gold);
+  transform: translateX(3px);
+}
+
+.place-journey-none {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-style: italic;
+  padding: 6px 0;
+}
+
+/* ======= ФОТОГРАФИИ МЕСТА ======= */
+.place-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 14px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.place-photos:has(.place-photo-wrap:only-child) {
+  grid-template-columns: 1fr;
+}
+
+.place-photo-wrap {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 4/3;
+  background: var(--bg-card);
+  text-decoration: none;
+}
+
+.place-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+
+.place-photo-wrap:hover .place-photo {
+  transform: scale(1.06);
+}
+
+.place-photo__caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.75));
+  color: rgba(255,255,255,0.8);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  padding: 12px 6px 5px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.place-photo-wrap:hover .place-photo__caption { opacity: 1; }
+
+/* ======= ССЫЛКИ МЕСТА ======= */
+.place-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.place-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.place-link:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.15);
+  color: var(--text-primary);
+}
+
+.place-link__icon { font-size: 12px; }
+
 /* ======= RESET & BASE ======= */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
