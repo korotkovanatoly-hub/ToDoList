@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Do List — Карта жизни</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ======= HEADER ======= -->
+  <header class="header">
+    <div class="header__logo">
+      <span class="header__logo-mark">✦</span>
+      <div>
+        <h1 class="header__title">To Do List</h1>
+        <p class="header__subtitle">Карта жизненного опыта</p>
+      </div>
+    </div>
+
+    <nav class="header__nav">
+      <button class="nav-btn nav-btn--active" id="btn-journeys" onclick="switchMode('journeys')">
+        <span class="nav-btn__icon">◈</span> Путешествия
+      </button>
+      <button class="nav-btn" id="btn-places" onclick="switchMode('places')">
+        <span class="nav-btn__icon">◎</span> Места
+      </button>
+    </nav>
+
+    <div class="header__stats">
+      <!-- Переключатель 18+ -->
+      <div class="adults-toggle" title="Показывать контент 18+">
+        <span class="adults-toggle__label">18+</span>
+        <button class="toggle-switch" id="adults-toggle-btn" onclick="toggleAdults()" role="switch" aria-checked="false">
+          <span class="toggle-switch__thumb"></span>
+        </button>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-item__value" id="stat-visited">0</span>
+        <span class="stat-item__label">из 50 мест</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-item__value" id="stat-completed">0</span>
+        <span class="stat-item__label">из 16 путешествий</span>
+      </div>
+      <button class="reset-btn" onclick="confirmReset()" title="Сбросить прогресс">↺</button>
+    </div>
+  </header>
+
+  <!-- ======= MAIN LAYOUT ======= -->
+  <main class="layout">
+
+    <!-- ======= LEFT SIDEBAR ======= -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- PLACES MODE -->
+      <div class="sidebar__section hidden" id="section-places">
+        <div class="sidebar__filters">
+          <button class="filter-btn filter-btn--active" data-cat="all" onclick="filterPlaces('all')">Все</button>
+          <button class="filter-btn" data-cat="universal" onclick="filterPlaces('universal')">Универсальные</button>
+        </div>
+        <div class="places-list" id="places-list"></div>
+      </div>
+
+      <!-- JOURNEYS MODE -->
+      <div class="sidebar__section" id="section-journeys">
+        <div class="sidebar__filters">
+          <button class="filter-btn filter-btn--active" data-jtype="all" onclick="filterJourneys('all')">Все</button>
+          <button class="filter-btn" data-jtype="Universal" onclick="filterJourneys('Universal')">Универсальные</button>
+        </div>
+        <div class="journeys-list" id="journeys-list"></div>
+      </div>
+
+    </aside>
+
+    <!-- ======= MAP ======= -->
+    <div class="map-container">
+      <div id="map"></div>
+      <!-- Map overlay hint -->
+      <div class="map-hint" id="map-hint">Выберите место или путешествие</div>
+    </div>
+
+    <!-- ======= DETAIL PANEL ======= -->
+    <div class="detail-panel hidden" id="detail-panel">
+      <button class="detail-panel__close" onclick="closeDetailPanel()">✕</button>
+      <div class="detail-panel__content" id="detail-panel-content"></div>
+    </div>
+
+  </main>
+
+  <!-- ======= SCRIPTS ======= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="places.js"></script>
+  <script src="journeys.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
